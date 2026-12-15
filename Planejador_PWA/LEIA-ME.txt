@@ -1,0 +1,34 @@
+PLANEJADOR DE IMPRESSÃO — VERSÃO PWA
+
+ARQUIVOS
+- index.html: aplicativo (cópia da versão HTML atual)
+- manifest.webmanifest: identificação e instalação como aplicativo
+- sw.js: cache dos arquivos principais para uso offline
+- icons/: ícones do aplicativo
+
+PUBLICAÇÃO NO GITHUB PAGES
+1. No GitHub, clique no + (canto superior) > New repository.
+2. Nome sugerido: planejador-impressao
+3. Marque Public (necessário para GitHub Pages gratuito em conta gratuita).
+4. Clique em Create repository.
+5. Na página do repositório, clique em Add file > Upload files.
+6. Abra a pasta Planejador_PWA no computador e envie o CONTEÚDO dela (index.html, manifest.webmanifest, sw.js, pasta icons e este LEIA-ME.txt). Não envie apenas a pasta externa.
+7. Clique em Commit changes.
+8. Abra Settings > Pages.
+9. Em Build and deployment, escolha Deploy from a branch.
+10. Em Branch, escolha main e /(root), depois Save.
+11. Aguarde a publicação. O GitHub mostrará o endereço do site, normalmente:
+    https://SEU-USUARIO.github.io/planejador-impressao/
+
+INSTALAÇÃO NO ANDROID
+1. Abra o endereço publicado no Google Chrome do celular.
+2. Aguarde a página carregar e, se necessário, atualize.
+3. Toque no menu ⋮ e escolha Instalar app ou Adicionar à tela inicial.
+4. Confirme. O ícone Planejador ficará na tela inicial.
+
+OBSERVAÇÕES
+- Mantenha a versão HTML original do Windows separada; este pacote é uma cópia PWA.
+- O primeiro acesso precisa de internet. Depois, os arquivos principais ficam em cache para abrir offline.
+- Imagens e projetos continuam sendo manipulados no próprio aparelho/navegador; o GitHub hospeda apenas os arquivos do aplicativo.
+- Para atualizar o app, envie os arquivos atualizados ao mesmo repositório. O cache poderá levar um novo carregamento para atualizar.
+- A geração de PDF usa a impressão do navegador; no Android, selecione Salvar como PDF no diálogo de impressão, se disponível.
