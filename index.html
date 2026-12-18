@@ -29,8 +29,6 @@ gap:20px;
 align-items:start;
 }
 
-.quote-panel{grid-column:1 / -1}
-
 .left-column{
 display:grid;
 gap:14px;
@@ -681,108 +679,12 @@ As medidas rápidas definem o tamanho das imagens. Margens e espaçamentos come�
 
 </section>
 
+<!-- ORCAMENTO -->
 
-</div>
+<div id="quoteHome"></div>
 
-<!-- PREVIA -->
+<section class="panel quote-panel" id="quotePanel">
 
-<section class="panel">
-
-<div class="quantity-box">
-
-<label for="quantity">Quantidade de imagens nesta página</label>
-
-<input id="quantity" type="number" min="0" step="1" value="20">
-
-<div class="quantity-help" id="quantityHelp">
-Ajuste a quantidade sem ultrapassar o limite calculado para a folha.
-</div>
-
-</div>
-
-<div class="stats">
-
-<div class="stat">
-<span>Total de imagens</span>
-<strong id="total">0</strong>
-</div>
-
-<div class="stat">
-<span>Colunas</span>
-<strong id="cols">0</strong>
-</div>
-
-<div class="stat">
-<span>Linhas</span>
-<strong id="rows">0</strong>
-</div>
-
-</div>
-
-<div class="previewhead">
-<h2 style="margin:0">Prévia da página</h2>
-<span class="badge" id="orientation">Original</span>
-</div>
-
-<!-- GERENCIAMENTO DE PAGINAS -->
-
-<section class="panel pages-panel">
-
-<div class="pages-header">
-<h2>Páginas do trabalho</h2>
-<span class="page-count" id="pageCount">1 página</span>
-</div>
-
-<div class="page-actions">
-
-<button type="button" class="btn-add-page" id="addPage">
-+ Adicionar página
-</button>
-
-<button type="button" class="btn-duplicate" id="duplicatePage">
-Duplicar página
-</button>
-
-<button type="button" class="btn-empty" id="newEmptyPage">
-+ Nova página vazia
-</button>
-
-<button type="button" class="btn-delete-page" id="deletePage">
-Remover página
-</button>
-
-</div>
-
-<div class="page-list" id="pageList"></div>
-
-<div class="pages-help">
-Selecione uma página para editar suas imagens, medidas e quantidade.
-Cada página mantém suas próprias configurações. O PDF será gerado com todas as páginas na ordem exibida.
-</div>
-
-</section>
-
-<div class="sheetwrap">
-<svg id="sheet" viewBox="0 0 210 297"></svg>
-</div>
-
-<div class="detail" id="detail"></div>
-
-
-
-
-</section>
-
-</div>
-
-<div class="foot">
-Feito por Danilo Reis © 2026 • Medidas em centímetros • Prévia proporcional ao papel selecionado
-</div>
-
-</section>
-
-<!-- ORCAMENTO: exibido depois da prévia no desktop e no celular -->
-<section class="panel quote-panel">
 <h2>Orçamento da impressão</h2>
 
 <div class="quote-description">
@@ -790,7 +692,7 @@ Calcule o valor dos papéis utilizados e acrescente a mão de obra ou edição.
 </div>
 
 <label class="check quote-link-check">
-<input id="linkQuote" type="checkbox">
+<input id="linkQuote" type="checkbox" checked>
 <span>Vincular orçamento à edição</span>
 </label>
 <div id="linkedQuoteInfo" class="linked-quote-info" hidden>
@@ -886,6 +788,103 @@ Os valores dos papéis são editáveis. O total é atualizado automaticamente co
 
 </div>
 
+<!-- PREVIA -->
+
+<section class="panel" id="previewPanel">
+
+<div class="quantity-box">
+
+<label for="quantity">Quantidade de imagens nesta página</label>
+
+<input id="quantity" type="number" min="0" step="1" value="20">
+
+<div class="quantity-help" id="quantityHelp">
+Ajuste a quantidade sem ultrapassar o limite calculado para a folha.
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<span>Total de imagens</span>
+<strong id="total">0</strong>
+</div>
+
+<div class="stat">
+<span>Colunas</span>
+<strong id="cols">0</strong>
+</div>
+
+<div class="stat">
+<span>Linhas</span>
+<strong id="rows">0</strong>
+</div>
+
+</div>
+
+<div class="previewhead">
+<h2 style="margin:0">Prévia da página</h2>
+<span class="badge" id="orientation">Original</span>
+</div>
+
+<!-- GERENCIAMENTO DE PAGINAS -->
+
+<section class="panel pages-panel">
+
+<div class="pages-header">
+<h2>Páginas do trabalho</h2>
+<span class="page-count" id="pageCount">1 página</span>
+</div>
+
+<div class="page-actions">
+
+<button type="button" class="btn-add-page" id="addPage">
++ Adicionar página
+</button>
+
+<button type="button" class="btn-duplicate" id="duplicatePage">
+Duplicar página
+</button>
+
+<button type="button" class="btn-empty" id="newEmptyPage">
++ Nova página vazia
+</button>
+
+<button type="button" class="btn-delete-page" id="deletePage">
+Remover página
+</button>
+
+</div>
+
+<div class="page-list" id="pageList"></div>
+
+<div class="pages-help">
+Selecione uma página para editar suas imagens, medidas e quantidade.
+Cada página mantém suas próprias configurações. O PDF será gerado com todas as páginas na ordem exibida.
+</div>
+
+</section>
+
+<div class="sheetwrap">
+<svg id="sheet" viewBox="0 0 210 297"></svg>
+</div>
+
+<div class="detail" id="detail"></div>
+
+
+
+
+</section>
+
+</div>
+
+<div class="foot">
+Feito por Danilo Reis © 2026 • Medidas em centímetros • Prévia proporcional ao papel selecionado
+</div>
+
+</div>
+
 <!-- AREA DE IMPRESSAO COM TODAS AS PAGINAS -->
 
 <div id="printArea"></div>
@@ -893,6 +892,41 @@ Os valores dos papéis são editáveis. O total é atualizado automaticamente co
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
+/* POSICIONAMENTO RESPONSIVO DO ORÇAMENTO */
+
+const quotePanel = $('quotePanel');
+const quoteHome = $('quoteHome');
+const previewPanel = $('previewPanel');
+
+const mobileLayout = window.matchMedia('(max-width:760px)');
+
+function positionQuote(){
+
+    if(mobileLayout.matches){
+
+        // Celular: orçamento depois de toda a prévia.
+        previewPanel.after(quotePanel);
+
+    }else{
+
+        // PC: orçamento abaixo das medidas, na coluna esquerda.
+        quoteHome.after(quotePanel);
+
+    }
+
+}
+
+positionQuote();
+
+if(mobileLayout.addEventListener){
+
+    mobileLayout.addEventListener('change',positionQuote);
+
+}else{
+
+    mobileLayout.addListener(positionQuote);
+
+}
 
 const papers={
 ADESIVO_A4:[21,29.7],
@@ -1894,9 +1928,7 @@ preserveAspectRatio="xMidYMid meet"
 transform="rotate(${page.rotation} ${cx} ${cy})"
 clip-path="url(#clip${page.id}_${index})"/>`;
 
-s+=`<circle cx="${cx}" cy="${cy}"
-r="${radius}" fill="none"
-stroke="#3279aa" stroke-width=".45"/>`;
+/* Sem contorno azul sobre a imagem circular enviada */
 
 }else{
 
@@ -1911,8 +1943,7 @@ let imageH=(angle%180===0)?h:w;
 let imageX=cx-imageW/2;
 let imageY=cy-imageH/2;
 
-s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}"
-rx=".6" fill="#fff" stroke="#3279aa" stroke-width=".45"/>`;
+/* Sem contorno azul sobre a imagem quadrada/retangular enviada */
 
 s+=`<svg x="${x}" y="${y}" width="${w}" height="${h}"
 viewBox="${x} ${y} ${w} ${h}" overflow="hidden">
@@ -2411,7 +2442,39 @@ return;
 
 buildPrintPages();
 
-window.print();
+/* Aguarda as imagens usadas dentro dos SVGs de impressão carregarem.
+   Isso evita abrir a janela de impressão antes de o navegador renderizar
+   imagens incorporadas (por exemplo, data URLs vindas do upload). */
+async function waitForPrintImages(){
+    const svgImages = Array.from(document.querySelectorAll('#printArea svg image'));
+    const waits = svgImages.map(async (svgImage) => {
+        const src = svgImage.getAttribute('href') ||
+                   svgImage.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+        if (!src) return;
+        const probe = new Image();
+        probe.src = src;
+        try {
+            if (probe.decode) {
+                await probe.decode();
+            } else {
+                await new Promise((resolve, reject) => {
+                    probe.onload = resolve;
+                    probe.onerror = reject;
+                    if (probe.complete) resolve();
+                });
+            }
+        } catch (error) {
+            console.warn('Falha ao decodificar imagem para impressão:', error);
+        }
+    });
+    await Promise.all(waits);
+    if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (error) {}
+    }
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}
+
+waitForPrintImages().then(() => window.print());
 
 });
 
